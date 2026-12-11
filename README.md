@@ -10,6 +10,14 @@ Repository ini berisi notebook Google Colab siap pakai untuk menghasilkan Voice 
 | **VoxCPM2 Full SFT** | Training penuh seluruh bobot 2B (`conf/voxcpm_v2/voxcpm_finetune_all.yaml`), `lr=1e-5`, auto-dataset `FLEURS Speaker 05` / Custom | **A100 (40GB+)** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/farismnrr/VoxCPM2-TTS-and-LoRA-Custom/blob/main/VoxCPM2_Full_SFT_Finetune.ipynb) |
 | **VoxCPM2 LoRA Fine-Tune** | Alternatif hemat VRAM dengan LoRA (`r=32`, `lr=1e-4`) & komparasi checkpoint per 250 step | L4 (24GB) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/farismnrr/VoxCPM2-TTS-and-LoRA-Custom/blob/main/VoxCPM2_LoRA_Finetune.ipynb) |
 
+## Model & Dataset Releases (`v1.0-speaker05-lora`)
+
+Model LoRA **Speaker 05 Indonesia (B2B Presenter, step 250)** dan dataset latihnya sudah tersedia di **[GitHub Releases v1.0-speaker05-lora](https://github.com/farismnrr/VoxCPM2-TTS-and-LoRA-Custom/releases/tag/v1.0-speaker05-lora)** — buka `VoxCPM2_TTS_Studio.ipynb` dan langsung jalankan tanpa perlu *retrain*:
+- `voxcpm2_lora_speaker05_step250_inference.zip` — Bobot LoRA `step_0000250` siap pakai untuk inferensi (`r=32, alpha=32`)
+- `voxcpm2_lora_speaker05_step250_resume_full.zip` — Checkpoint penuh termasuk `optimizer.pth`, `scheduler.pth`, & `train.log` untuk lanjut training
+- `dataset_fleurs_speaker05_214clips_36min.tar.gz` — 214 klip bersih Speaker 05 (36,06 menit, 16 kHz mono + `train_rel.jsonl`/`val_rel.jsonl`)
+- `v4_speaker05_audio_samples_48khz.zip` — Sampel hasil 48 kHz (`-16 LUFS`) untuk komparasi
+
 ## Best Practices: Zero-Shot vs LoRA vs Full SFT
 
 | Metode | Kebutuhan Audio | VRAM Minimum | Learning Rate | Kapan Dipakai |
