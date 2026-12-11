@@ -1,0 +1,7 @@
+*.wav
+*.mp3
+*.zip
+checkpoints/
+pretrained_models/
+.ipynb_checkpoints/
+__pycache__/
